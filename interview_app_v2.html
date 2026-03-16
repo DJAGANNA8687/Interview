@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Number Multiply Test</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f8;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    text-align:center;
+    width:350px;
+}
+
+input{
+    width:85%;
+    padding:10px;
+    font-size:18px;
+    margin-bottom:15px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    background:#007bff;
+    color:white;
+}
+
+.result{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<input type="text" id="num">
+
+<br>
+
+<button onclick="calculate()">Sumit</button>
+<button onclick="clearField()">Clear</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function calculate(){
+
+let value = document.getElementById("num").value;
+
+// BUG: wrong calculation for 3 digit numbers
+if(value.length === 3){
+    let wrongResult = (value * value) + 7;
+    document.getElementById("result").innerHTML = "Result: " + wrongResult;
+    return;
+}
+
+// normal calculation
+let result = value * value;
+
+document.getElementById("result").innerHTML = "Result: " + result;
+
+}
+
+function clearField(){
+
+let value = document.getElementById("num").value;
+
+// BUG: clear will not work for 3 digit numbers
+if(value.length === 3){
+    return;
+}
+
+document.getElementById("num").value = "";
+document.getElementById("result").innerHTML = "";
+
+}
+
+</script>
+
+</body>
+</html>
